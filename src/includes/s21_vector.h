@@ -8,6 +8,9 @@
 #include <memory>
 #include <stdexcept>
 
+namespace s21
+{
+
 template <typename T>
 class s21_vector {
  private:
@@ -460,5 +463,6 @@ class s21_vector {
     std::swap(capacity_, other.capacity_);
   }
 };
+}
 
 #endif  // S21_VECTOR_H
