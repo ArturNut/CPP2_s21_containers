@@ -8,6 +8,8 @@
 #include <memory>
 #include <stdexcept>
 
+namespace s21 
+{
 template <typename T, size_t N>
 class s21_array {
  private:
@@ -283,5 +285,6 @@ class s21_array {
   //     }
   // }
 };
+}
 
 #endif  // S21_ARRAY_H
