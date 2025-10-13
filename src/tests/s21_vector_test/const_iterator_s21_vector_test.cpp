@@ -111,8 +111,7 @@ TEST(VectorConstIteratorTest, UsingTypeAliases) {
 
 TEST(VectorConstIteratorTest, UsingTypeAliasesIteratorCategory) {
   // Проверка что наш iterator - random access
-  static_assert(
-      std::is_same_v<std::iterator_traits<
-                         const s21::s21_vector<int>::iterator>::iterator_category,
-                     std::random_access_iterator_tag>);
+  static_assert(std::is_same_v<std::iterator_traits<const s21::s21_vector<
+                                   int>::iterator>::iterator_category,
+                               std::random_access_iterator_tag>);
 }
