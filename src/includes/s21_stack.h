@@ -1,70 +1,82 @@
-#ifndef S21_STACK_H
-#define S21_STACK_H
+#pragma once
+#include "s21_list.h" // Используется как контейнер по умолчанию
+#include <utility>               // Для std::move
+#include <cstddef>               // Для size_t
 
-#include "s21_vector.h"
+namespace s21 {
 
-template <typename T>
-class s21_stack {
- private:
-  s21_vector<T> container_;
+    template <typename T, class Container = s21::list<T>>
+    class stack {
+    private:
+        Container container_; 
+    
+    public:
 
- public:
-  // Конструкторы
-  s21_stack() : container_(){};
+        stack() : container_() {}
 
-  s21_stack(std::initializer_list<T> const& init) : container_(init) {}
+        explicit stack(const Container& cont) : container_(cont) {}
 
-  // Конструктор копирования
-  s21_stack(const s21_stack& other) : container_(other.container_) {}
+        explicit stack(Container&& cont) : container_(std::move(cont)) {}
 
-  // Конструктор перемещения
-  s21_stack(s21_stack&& other) noexcept
-      : container_(std::move(other.container_)) {}
+        stack(const stack& other) : container_(other.container_) {}
 
-  // Деструктор
-  ~s21_stack() = default;
+        stack(stack&& other) noexcept : container_(std::move(other.container_)) {}
 
-  // Операторы присваивания
-  s21_stack& operator=(const s21_stack& other) {
-    if (this != &other) {
-      container_ = other.container_;
-    }
-    return *this;
-  }
+        stack(std::initializer_list<T> const& init) : container_(init) {}
 
-  s21_stack& operator=(s21_stack&& other) noexcept {
-    if (this != &other) {
-      container_ = std::move(other.container_);
-    }
-    return *this;
-  }
+        ~stack() {}
 
-  s21_stack& operator=(std::initializer_list<T> init) {
-    container_ = init;
-    return *this;
-  }
+        
+        stack& operator=(const stack& other) {
+            container_ = other.container_;
+            return *this;
+        }
 
-  // Доступ к элементам
-  T& top() { return container_.back(); }
-  const T& top() const { return container_.back(); }
+        stack& operator=(stack&& other) noexcept {
+            container_ = std::move(other.container_);
+            return *this;
+        }
 
-  // Вместимость
-  bool empty() const noexcept { return container_.empty(); }
-  size_t size() const noexcept { return container_.size(); }
+        T& top() {
+            return container_.back();
+        }
 
-  // Модификаторы
-  void push(const T& value) { container_.push_back(value); }
+        const T& top() const {
+            return container_.back();
+        }
 
-  void push(T&& value) { container_.push_back(std::move(value)); }
 
-  void pop() { container_.pop_back(); }
+        void push(const T& value) {
+            container_.push_back(value);
+        }
 
-  void swap(s21_stack& other) noexcept { container_.swap(other.container_); }
+        template<typename... Args>
+        void emplace(Args&&... args) {
+            container_.emplace_back(std::forward<Args>(args)...);
+        }
 
-  template <typename... Args>
+        void pop() {
+            container_.pop_back();
+        }
+
+        size_t size() const noexcept {
+            return container_.size();
+        }
+
+        bool empty() const noexcept {
+            return container_.empty();
+        }
+
+        void swap(stack& other) noexcept {
+            std::swap(container_, other.container_);
+        }
+
+        template <typename... Args>
   void insert_many_back(Args&&... args) {
     container_.insert_many_back(std::forward<Args>(args)...);
   }
-};
 
-#endif  // S21_STACK_H
+    };
+
+    
+}

@@ -1,73 +1,74 @@
-#ifndef S21_QUEUE_H
-#define S21_QUEUE_H
-
+#pragma once
 #include "s21_list.h"
+#include <utility>
+#include <initializer_list>
 
-template <typename T, typename Container = s21_list<T>>
-class s21_queue {
- private:
-  Container container_;
+namespace s21 {
 
- public:
-  // Конструкторы
-  s21_queue() : container_(){};
+    template <typename T, class Container = s21::list<T>>
+    class queue {
+    public:
+        using container_type = Container;
+        using value_type = typename Container::value_type;
+        using size_type = typename Container::size_type;
+        using reference = typename Container::reference;
+        using const_reference = typename Container::const_reference;
 
-  s21_queue(std::initializer_list<T> const& init) : container_(init) {}
+    private:
+        container_type container_;
 
-  // Конструктор копирования
-  s21_queue(const s21_queue& other) : container_(other.container_) {}
+    public:
+        // --- Конструкторы и Деструктор ---
+        queue() : container_() {}
+        
+        queue(std::initializer_list<value_type> const &items) : container_(items) {}
 
-  // Конструктор перемещения
-  s21_queue(s21_queue&& other) noexcept
-      : container_(std::move(other.container_)) {}
+        explicit queue(const container_type& cont) : container_(cont) {}
+        explicit queue(container_type&& cont) : container_(std::move(cont)) {}
+        queue(const queue& other) : container_(other.container_) {}
+        queue(queue&& other) noexcept : container_(std::move(other.container_)) {}
+        ~queue() {}
 
-  // Деструктор
-  ~s21_queue() = default;
+        // --- Оператор присваивания ---
+        queue& operator=(const queue& other) {
+            if (this != &other) {
+                container_ = other.container_;
+            }
+            return *this;
+        }
+        queue& operator=(queue&& other) noexcept {
+            if (this != &other) {
+                container_ = std::move(other.container_);
+            }
+            return *this;
+        }
 
-  // Операторы присваивания
-  s21_queue& operator=(const s21_queue& other) {
-    if (this != &other) {
-      container_ = other.container_;
-    }
-    return *this;
-  }
+        // --- Методы доступа ---
+        reference front() { return container_.front(); }
+        const_reference front() const { return container_.front(); }
+        reference back() { return container_.back(); }
+        const_reference back() const { return container_.back(); }
 
-  s21_queue& operator=(s21_queue&& other) noexcept {
-    if (this != &other) {
-      container_ = std::move(other.container_);
-    }
-    return *this;
-  }
+        // --- Методы проверки наполненности ---
+        bool empty() const noexcept { return container_.empty(); }
+        size_type size() const noexcept { return container_.size(); }
 
-  s21_queue& operator=(std::initializer_list<T> init) {
-    container_ = init;
-    return *this;
-  }
+        // --- Методы изменения ---
+        void push(const_reference value) {
+            container_.push_back(value);
+        }
+        void pop() {
+            container_.pop_front();
+        }
+        
+        // --- ИСПРАВЛЕННЫЙ МЕТОД ---
+        void swap(queue& other) noexcept {
+            std::swap(container_, other.container_);
+        }
 
-  // Доступ к элементам
-  T& front() { return container_.front(); }
-  const T& front() const { return container_.front(); }
-
-  T& back() { return container_.back(); }
-  const T& back() const { return container_.back(); }
-
-  // Вместимость
-  bool empty() const noexcept { return container_.empty(); }
-  size_t size() const noexcept { return container_.size(); }
-
-  // Модификаторы
-  void push(const T& value) { container_.push_back(value); }
-
-  void push(T&& value) { container_.push_back(std::move(value)); }
-
-  void pop() { container_.pop_front(); }
-
-  void swap(s21_queue& other) noexcept { container_.swap(other.container_); }
-
-  template <typename... Args>
-  void insert_many_back(Args&&... args) {
-    container_.insert_many_back(std::forward<Args>(args)...);
-  }
-};
-
-#endif  // S21_QUEUE_H
+        template<typename... Args>
+        void insert_many_back(Args&&... args) {
+            container_.insert_many_back(std::forward<Args>(args)...);
+        }
+    };
+}
