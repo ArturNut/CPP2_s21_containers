@@ -1,7 +1,7 @@
-#ifndef s21_CONTAINERSPLUS 
+#ifndef s21_CONTAINERSPLUS
 #define S21_CONTAINERSPLUS
 
-#include "s21_vector.h"
 #include "s21_array.h"
+#include "s21_vector.h"
 
 #endif  // S21_CONTAINERSPLUS
