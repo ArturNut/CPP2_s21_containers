@@ -3,8 +3,8 @@
 #include "../../includes/s21_vector.h"
 
 TEST(VecorAssignmentOperatorsTest, MoveAssignmentOperator) {
-  s21_vector<int> v1 = {1, 2, 3, 4, 5};
-  s21_vector<int> v2;
+  s21::s21_vector<int> v1 = {1, 2, 3, 4, 5};
+  s21::s21_vector<int> v2;
 
   v2 = std::move(v1);
 
@@ -21,8 +21,8 @@ TEST(VecorAssignmentOperatorsTest, MoveAssignmentOperator) {
 }
 
 TEST(VecorAssignmentOperatorsTest, MoveAssignmentToNonEmpty) {
-  s21_vector<int> v1 = {1, 2, 3};
-  s21_vector<int> v2 = {4, 5, 6, 7, 8};
+  s21::s21_vector<int> v1 = {1, 2, 3};
+  s21::s21_vector<int> v2 = {4, 5, 6, 7, 8};
 
   v2 = std::move(v1);
 
@@ -37,8 +37,8 @@ TEST(VecorAssignmentOperatorsTest, MoveAssignmentToNonEmpty) {
 }
 
 TEST(VecorAssignmentOperatorsTest, MoveAssignmentFromEmpty) {
-  s21_vector<int> v1;
-  s21_vector<int> v2 = {1, 2, 3};
+  s21::s21_vector<int> v1;
+  s21::s21_vector<int> v2 = {1, 2, 3};
 
   v2 = std::move(v1);
 
@@ -52,8 +52,8 @@ TEST(VecorAssignmentOperatorsTest, MoveAssignmentFromEmpty) {
 }
 
 TEST(VecorAssignmentOperatorsTest, MoveAssignmentWithStrings) {
-  s21_vector<std::string> v1 = {"hello", "world", "test"};
-  s21_vector<std::string> v2;
+  s21::s21_vector<std::string> v1 = {"hello", "world", "test"};
+  s21::s21_vector<std::string> v2;
 
   v2 = std::move(v1);
 
@@ -67,7 +67,7 @@ TEST(VecorAssignmentOperatorsTest, MoveAssignmentWithStrings) {
 }
 
 TEST(VecorAssignmentOperatorsTest, InitializerListAssignment) {
-  s21_vector<int> v = {1, 2, 3};
+  s21::s21_vector<int> v = {1, 2, 3};
 
   v = {4, 5, 6, 7, 8};
 
@@ -80,7 +80,7 @@ TEST(VecorAssignmentOperatorsTest, InitializerListAssignment) {
 }
 
 TEST(VecorAssignmentOperatorsTest, InitializerListAssignmentToEmpty) {
-  s21_vector<int> v;
+  s21::s21_vector<int> v;
 
   v = {1, 2, 3, 4, 5};
 
@@ -93,7 +93,7 @@ TEST(VecorAssignmentOperatorsTest, InitializerListAssignmentToEmpty) {
 }
 
 TEST(VecorAssignmentOperatorsTest, InitializerListAssignmentFromEmpty) {
-  s21_vector<int> v = {1, 2, 3};
+  s21::s21_vector<int> v = {1, 2, 3};
 
   v = {};
 
@@ -102,7 +102,7 @@ TEST(VecorAssignmentOperatorsTest, InitializerListAssignmentFromEmpty) {
 }
 
 TEST(VecorAssignmentOperatorsTest, InitializerListAssignmentWithStrings) {
-  s21_vector<std::string> v = {"old"};
+  s21::s21_vector<std::string> v = {"old"};
 
   v = {"hello", "world", "test"};
 
@@ -113,9 +113,9 @@ TEST(VecorAssignmentOperatorsTest, InitializerListAssignmentWithStrings) {
 }
 
 TEST(VecorAssignmentOperatorsTest, ChainedMoveAssignment) {
-  s21_vector<int> v1 = {1, 2, 3};
-  s21_vector<int> v2;
-  s21_vector<int> v3;
+  s21::s21_vector<int> v1 = {1, 2, 3};
+  s21::s21_vector<int> v2;
+  s21::s21_vector<int> v3;
 
   v3 = v2 = std::move(v1);
 
@@ -133,8 +133,8 @@ TEST(VecorAssignmentOperatorsTest, ChainedMoveAssignment) {
 }
 
 TEST(VecorAssignmentOperatorsTest, ChainedInitializerListAssignment) {
-  s21_vector<int> v1;
-  s21_vector<int> v2;
+  s21::s21_vector<int> v1;
+  s21::s21_vector<int> v2;
 
   v1 = v2 = {1, 2, 3, 4, 5};
 
@@ -156,16 +156,16 @@ TEST(VecorAssignmentOperatorsTest, ChainedInitializerListAssignment) {
 TEST(VecorAssignmentOperatorsTest, NoexceptProperty) {
   // Эмулирует вызов vector<int>& = vector<int>&&
   // static_assert - проверка на этапе компиляции
-  static_assert(noexcept(std::declval<s21_vector<int>&>() =
-                             std::declval<s21_vector<int>&&>()),
+  static_assert(noexcept(std::declval<s21::s21_vector<int>&>() =
+                             std::declval<s21::s21_vector<int>&&>()),
                 "Move assignment should be noexcept");
 }
 
 TEST(VecorAssignmentOperatorsTest, MemoryManagement) {
-  s21_vector<int> v1 = {1, 2, 3, 4, 5};
+  s21::s21_vector<int> v1 = {1, 2, 3, 4, 5};
   void* original_data = v1.data();
 
-  s21_vector<int> v2;
+  s21::s21_vector<int> v2;
   v2 = std::move(v1);
 
   EXPECT_EQ(v2.data(), original_data);
@@ -181,7 +181,7 @@ TEST(VecorAssignmentOperatorsTest, ExceptionSafetyInitializerList) {
     ThrowOnCopy(const ThrowOnCopy&) { throw std::runtime_error("Copy failed"); }
   };
 
-  s21_vector<ThrowOnCopy> v;
+  s21::s21_vector<ThrowOnCopy> v;
   v.insert_many_back();
   EXPECT_EQ(v.size(), 0);
 
@@ -196,7 +196,7 @@ TEST(VecorAssignmentOperatorsTest, ExceptionSafetyInitializerList_1) {
     ThrowOnCopy(const ThrowOnCopy&) { throw std::runtime_error("Copy failed"); }
   };
 
-  s21_vector<ThrowOnCopy> v;
+  s21::s21_vector<ThrowOnCopy> v;
   v.insert_many_back();
   EXPECT_EQ(v.size(), 0);
 

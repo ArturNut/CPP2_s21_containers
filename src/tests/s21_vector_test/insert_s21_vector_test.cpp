@@ -3,7 +3,7 @@
 #include "../../includes/s21_vector.h"
 
 TEST(VectorInsertTest, InsertLvalueAtBeginning) {
-  s21_vector<int> v = {2, 3, 4};
+  s21::s21_vector<int> v = {2, 3, 4};
   int value = 1;
 
   auto it = v.insert(v.begin(), value);
@@ -18,7 +18,7 @@ TEST(VectorInsertTest, InsertLvalueAtBeginning) {
 }
 
 TEST(VectorInsertTest, InsertRvalueAtBeginning) {
-  s21_vector<std::string> v = {"world", "!"};
+  s21::s21_vector<std::string> v = {"world", "!"};
 
   auto it = v.insert(v.begin(), "hello");
 
@@ -30,7 +30,7 @@ TEST(VectorInsertTest, InsertRvalueAtBeginning) {
 }
 
 TEST(VectorInsertTest, InsertLvalueInMiddle) {
-  s21_vector<int> v = {1, 3, 4};
+  s21::s21_vector<int> v = {1, 3, 4};
   int value = 2;
 
   auto it = v.insert(v.begin() + 1, value);
@@ -44,7 +44,7 @@ TEST(VectorInsertTest, InsertLvalueInMiddle) {
 }
 
 TEST(VectorInsertTest, InsertRvalueInMiddle) {
-  s21_vector<std::string> v = {"hello", "!"};
+  s21::s21_vector<std::string> v = {"hello", "!"};
 
   auto it = v.insert(v.begin() + 1, "world");
 
@@ -56,7 +56,7 @@ TEST(VectorInsertTest, InsertRvalueInMiddle) {
 }
 
 TEST(VectorInsertTest, InsertLvalueAtEnd) {
-  s21_vector<int> v = {1, 2, 3};
+  s21::s21_vector<int> v = {1, 2, 3};
   int value = 4;
 
   auto it = v.insert(v.end(), value);
@@ -71,7 +71,7 @@ TEST(VectorInsertTest, InsertLvalueAtEnd) {
 }
 
 TEST(VectorInsertTest, InsertRvalueAtEnd) {
-  s21_vector<std::string> v = {"hello", "world"};
+  s21::s21_vector<std::string> v = {"hello", "world"};
 
   auto it = v.insert(v.end(), "!");
 
@@ -83,7 +83,7 @@ TEST(VectorInsertTest, InsertRvalueAtEnd) {
 }
 
 TEST(VectorInsertTest, InsertIntoEmptyVector) {
-  s21_vector<int> v;
+  s21::s21_vector<int> v;
   int value = 42;
 
   auto it = v.insert(v.begin(), value);
@@ -95,7 +95,7 @@ TEST(VectorInsertTest, InsertIntoEmptyVector) {
 }
 
 TEST(VectorInsertTest, MoveSemantics) {
-  s21_vector<std::string> v = {"hello"};
+  s21::s21_vector<std::string> v = {"hello"};
   std::string str = "world";
 
   // Test that move semantics work (original string should be moved from)
@@ -109,7 +109,7 @@ TEST(VectorInsertTest, MoveSemantics) {
 }
 
 TEST(VectorInsertTest, MultipleInsertions) {
-  s21_vector<int> v = {1, 5};
+  s21::s21_vector<int> v = {1, 5};
   // не сохраняю итераторы так как после вставки не валидны
   v.insert(v.begin() + 1, 2);
   v.insert(v.begin() + 2, 3);
@@ -125,7 +125,7 @@ TEST(VectorInsertTest, MultipleInsertions) {
 }
 
 TEST(VectorInsertTest, InsertWithReallocation) {
-  s21_vector<int> v;
+  s21::s21_vector<int> v;
   v.reserve(2);
   v.push_back(1);
   v.push_back(3);
@@ -142,7 +142,7 @@ TEST(VectorInsertTest, InsertWithReallocation) {
 }
 
 TEST(VectorInsertTest, ReturnValuePointsToInsertedElement) {
-  s21_vector<int> v = {1, 3, 4};
+  s21::s21_vector<int> v = {1, 3, 4};
 
   auto it = v.insert(v.begin() + 1, 2);
 
@@ -153,7 +153,7 @@ TEST(VectorInsertTest, ReturnValuePointsToInsertedElement) {
 }
 
 TEST(VectorInsertTest, ConstIteratorUsage) {
-  s21_vector<int> v = {1, 3, 4};
+  s21::s21_vector<int> v = {1, 3, 4};
   const auto& const_v = v;
 
   auto it = v.insert(const_v.begin() + 1, 2);
@@ -169,7 +169,7 @@ TEST(VectorInsertTest, ExceptionSafety) {
     ThrowOnCopy(const ThrowOnCopy&) { throw std::runtime_error("Copy failed"); }
   };
 
-  s21_vector<ThrowOnCopy> v;
+  s21::s21_vector<ThrowOnCopy> v;
   v.insert_many_back();  // One element
 
   ThrowOnCopy value;

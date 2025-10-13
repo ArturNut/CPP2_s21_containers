@@ -3,8 +3,8 @@
 #include "../../includes/s21_vector.h"
 
 TEST(VectorIteratorTest, Dereference) {
-  s21_vector<int> v = {7};
-  s21_vector<int>::iterator it = v.begin();
+  s21::s21_vector<int> v = {7};
+  s21::s21_vector<int>::iterator it = v.begin();
   EXPECT_EQ(*it, 7);
 }
 
@@ -12,7 +12,7 @@ TEST(VectorIteratorTest, MemberAccess) {
   struct Point {
     int x, y;
   };
-  s21_vector<Point> v = {{1, 2}, {3, 4}};
+  s21::s21_vector<Point> v = {{1, 2}, {3, 4}};
 
   auto it = v.begin();
   EXPECT_EQ(it->x, 1);
@@ -20,8 +20,8 @@ TEST(VectorIteratorTest, MemberAccess) {
 }
 
 TEST(VectorIteratorTest, Increment) {
-  s21_vector<int> v = {1, 2, 3};
-  // auto вместо s21_vector<int>::iterator
+  s21::s21_vector<int> v = {1, 2, 3};
+  // auto вместо s21::s21_vector<int>::iterator
   auto it = v.begin();
   EXPECT_EQ(*it, 1);
   ++it;
@@ -31,7 +31,7 @@ TEST(VectorIteratorTest, Increment) {
 }
 
 TEST(VectorIteratorTest, Decrement) {
-  s21_vector<int> v = {1, 2, 3};
+  s21::s21_vector<int> v = {1, 2, 3};
   auto it = v.end();
   --it;  // т.к. end() указывает ЗА последний элемент
   EXPECT_EQ(*it, 3);
@@ -42,7 +42,7 @@ TEST(VectorIteratorTest, Decrement) {
 }
 
 TEST(VectorIteratorTest, Arithmetic) {
-  s21_vector<int> v = {1, 2, 3, 4, 5};
+  s21::s21_vector<int> v = {1, 2, 3, 4, 5};
   auto it = v.begin();
 
   EXPECT_EQ(*(it + 2), 3);
@@ -57,7 +57,7 @@ TEST(VectorIteratorTest, Arithmetic) {
 }
 
 TEST(VectorIteratorTest, Dereference_1) {
-  s21_vector<int> v = {1, 2, 3};
+  s21::s21_vector<int> v = {1, 2, 3};
   auto it = v.begin();
   EXPECT_EQ(it[0], 1);
   EXPECT_EQ(it[1], 2);
@@ -65,7 +65,7 @@ TEST(VectorIteratorTest, Dereference_1) {
 }
 
 TEST(VectorIteratorTest, Comparison) {
-  s21_vector<int> v = {1, 2, 3};
+  s21::s21_vector<int> v = {1, 2, 3};
   auto it1 = v.begin();
   auto it2 = v.begin();
 
@@ -79,7 +79,7 @@ TEST(VectorIteratorTest, Comparison) {
 }
 
 TEST(VectorIteratorTest, EmptyVector) {
-  s21_vector<int> v;
+  s21::s21_vector<int> v;
   EXPECT_TRUE(v.begin() == v.end());
 
   // Итераторы пустого вектора должны быть равны
@@ -89,7 +89,7 @@ TEST(VectorIteratorTest, EmptyVector) {
 }
 
 // TEST(VectorIteratorTest, ConstIterator) {
-//     const s21_vector<int> v = {1, 2, 3};
+//     const s21::s21_vector<int> v = {1, 2, 3};
 //     auto it = v.begin();  // Должен возвращать const_iterator
 
 //     EXPECT_EQ(*it, 1);
@@ -98,7 +98,7 @@ TEST(VectorIteratorTest, EmptyVector) {
 // }
 
 TEST(VectorIteratorTest, UsingTypeAliases) {
-  s21_vector<int> v = {1, 2, 3, 4, 5};
+  s21::s21_vector<int> v = {1, 2, 3, 4, 5};
 
   // Forward iteration
   int sum = 0;
@@ -110,7 +110,7 @@ TEST(VectorIteratorTest, UsingTypeAliases) {
 }
 
 TEST(VectorIteratorTest, UsingTypeAliases_1) {
-  s21_vector<int> v = {7, 4, 8, 1, 5};
+  s21::s21_vector<int> v = {7, 4, 8, 1, 5};
   std::sort(v.begin(), v.end());
   auto it = v.begin();
   EXPECT_EQ(it[0], 1);
@@ -124,6 +124,6 @@ TEST(VectorIteratorTest, UsingTypeAliasesIteratorCategory) {
   // Проверка что наш iterator - random access
   static_assert(
       std::is_same_v<
-          std::iterator_traits<s21_vector<int>::iterator>::iterator_category,
+          std::iterator_traits<s21::s21_vector<int>::iterator>::iterator_category,
           std::random_access_iterator_tag>);
 }
