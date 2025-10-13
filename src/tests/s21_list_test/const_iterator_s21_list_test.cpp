@@ -3,8 +3,8 @@
 #include "../../includes/s21_list.h"
 
 TEST(ListConstIteratorTest, Dereference) {
-  const s21_list<int> v = {42};
-  s21_list<int>::const_iterator it = v.begin();
+  const s21::list<int> v = {42};
+  s21::list<int>::const_iterator it = v.begin();
   EXPECT_EQ(*it, 42);
 }
 
@@ -12,7 +12,7 @@ TEST(ListConstIteratorTest, MemberAccess) {
   struct Point {
     int x, y;
   };
-  const s21_list<Point> v = {{1, 2}, {3, 4}};
+  const s21::list<Point> v = {{1, 2}, {3, 4}};
 
   auto it = v.begin();
   EXPECT_EQ(it->x, 1);
@@ -20,8 +20,8 @@ TEST(ListConstIteratorTest, MemberAccess) {
 }
 
 TEST(ListConstIteratorTest, Increment) {
-  const s21_list<int> v = {1, 2, 3};
-  // auto вместо s21_list<int>::iterator
+  const s21::list<int> v = {1, 2, 3};
+  // auto вместо s21::list<int>::iterator
   auto it = v.begin();
   EXPECT_EQ(*it, 1);
   ++it;
@@ -31,7 +31,7 @@ TEST(ListConstIteratorTest, Increment) {
 }
 
 TEST(ListConstIteratorTest, Decrement) {
-  const s21_list<int> v = {1, 2, 3};
+  const s21::list<int> v = {1, 2, 3};
   auto it = v.end();
   --it;  // т.к. end() указывает ЗА последний элемент
   EXPECT_EQ(*it, 3);
@@ -42,7 +42,7 @@ TEST(ListConstIteratorTest, Decrement) {
 }
 
 TEST(ListConstIteratorTest, EmptyVector) {
-  const s21_list<int> v;
+  const s21::list<int> v;
   EXPECT_TRUE(v.begin() == v.end());
 
   // Итераторы пустого вектора должны быть равны
@@ -52,7 +52,7 @@ TEST(ListConstIteratorTest, EmptyVector) {
 }
 
 TEST(ListConstIteratorTest, UsingTypeAliases) {
-  const s21_list<int> v = {1, 2, 3, 4, 5};
+  const s21::list<int> v = {1, 2, 3, 4, 5};
 
   // Forward iteration
   int sum = 0;
@@ -66,7 +66,7 @@ TEST(ListConstIteratorTest, UsingTypeAliases) {
 TEST(ListConstIteratorTest, UsingTypeAliasesIteratorCategory) {
   // Проверка что наш iterator - bidirectional
   static_assert(
-      std::is_same_v<std::iterator_traits<const s21_list<int>::const_iterator>::
+      std::is_same_v<std::iterator_traits<const s21::list<int>::const_iterator>::
                          iterator_category,
                      std::bidirectional_iterator_tag>);
 }

@@ -6,7 +6,7 @@
 #include "../../includes/s21_list.h"
 
 TEST(ListReverseTest, ReverseEmptyList) {
-  s21_list<int> lst;
+  s21::list<int> lst;
 
   lst.reverse();
 
@@ -16,7 +16,7 @@ TEST(ListReverseTest, ReverseEmptyList) {
 }
 
 TEST(ListReverseTest, ReverseSingleElement) {
-  s21_list<int> lst = {42};
+  s21::list<int> lst = {42};
 
   lst.reverse();
 
@@ -25,12 +25,12 @@ TEST(ListReverseTest, ReverseSingleElement) {
   EXPECT_EQ(lst.back(), 42);
 
   // После реверса одного элемента список не должен измениться
-  s21_list<int> expected = {42};
+  s21::list<int> expected = {42};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListReverseTest, ReverseTwoElements) {
-  s21_list<int> lst = {1, 2};
+  s21::list<int> lst = {1, 2};
 
   lst.reverse();
 
@@ -38,12 +38,12 @@ TEST(ListReverseTest, ReverseTwoElements) {
   EXPECT_EQ(lst.front(), 2);
   EXPECT_EQ(lst.back(), 1);
 
-  s21_list<int> expected = {2, 1};
+  s21::list<int> expected = {2, 1};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListReverseTest, ReverseOddNumberOfElements) {
-  s21_list<int> lst = {1, 2, 3, 4, 5};
+  s21::list<int> lst = {1, 2, 3, 4, 5};
 
   lst.reverse();
 
@@ -51,12 +51,12 @@ TEST(ListReverseTest, ReverseOddNumberOfElements) {
   EXPECT_EQ(lst.front(), 5);
   EXPECT_EQ(lst.back(), 1);
 
-  s21_list<int> expected = {5, 4, 3, 2, 1};
+  s21::list<int> expected = {5, 4, 3, 2, 1};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListReverseTest, ReverseEvenNumberOfElements) {
-  s21_list<int> lst = {1, 2, 3, 4, 5, 6};
+  s21::list<int> lst = {1, 2, 3, 4, 5, 6};
 
   lst.reverse();
 
@@ -64,21 +64,21 @@ TEST(ListReverseTest, ReverseEvenNumberOfElements) {
   EXPECT_EQ(lst.front(), 6);
   EXPECT_EQ(lst.back(), 1);
 
-  s21_list<int> expected = {6, 5, 4, 3, 2, 1};
+  s21::list<int> expected = {6, 5, 4, 3, 2, 1};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListReverseTest, ReverseMultipleTimes) {
-  s21_list<int> lst = {1, 2, 3};
+  s21::list<int> lst = {1, 2, 3};
 
   // Первый реверс
   lst.reverse();
-  s21_list<int> expected1 = {3, 2, 1};
+  s21::list<int> expected1 = {3, 2, 1};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected1.begin()));
 
   // Второй реверс - должен вернуть исходный порядок
   lst.reverse();
-  s21_list<int> expected2 = {1, 2, 3};
+  s21::list<int> expected2 = {1, 2, 3};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected2.begin()));
 
   // Третий реверс
@@ -87,7 +87,7 @@ TEST(ListReverseTest, ReverseMultipleTimes) {
 }
 
 TEST(ListReverseTest, ReverseWithStrings) {
-  s21_list<std::string> lst = {"apple", "banana", "cherry"};
+  s21::list<std::string> lst = {"apple", "banana", "cherry"};
 
   lst.reverse();
 
@@ -95,12 +95,12 @@ TEST(ListReverseTest, ReverseWithStrings) {
   EXPECT_EQ(lst.front(), "cherry");
   EXPECT_EQ(lst.back(), "apple");
 
-  s21_list<std::string> expected = {"cherry", "banana", "apple"};
+  s21::list<std::string> expected = {"cherry", "banana", "apple"};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListReverseTest, ReverseLargeList) {
-  s21_list<int> lst;
+  s21::list<int> lst;
   const int size = 1000;
 
   // Заполняем список числами от 1 до 1000
@@ -123,7 +123,7 @@ TEST(ListReverseTest, ReverseLargeList) {
 }
 
 TEST(ListReverseTest, ReverseAfterModifications) {
-  s21_list<int> lst = {1, 2, 3};
+  s21::list<int> lst = {1, 2, 3};
 
   // Добавляем элементы
   lst.push_back(4);
@@ -137,12 +137,12 @@ TEST(ListReverseTest, ReverseAfterModifications) {
   EXPECT_EQ(lst.front(), 4);
   EXPECT_EQ(lst.back(), 0);
 
-  s21_list<int> expected = {4, 3, 2, 1, 0};
+  s21::list<int> expected = {4, 3, 2, 1, 0};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListReverseTest, IteratorValidityAfterReverse) {
-  s21_list<int> lst = {1, 2, 3, 4, 5};
+  s21::list<int> lst = {1, 2, 3, 4, 5};
 
   auto it1 = lst.begin();  // Указывает на 1
   auto it2 = lst.begin();
@@ -165,7 +165,7 @@ TEST(ListReverseTest, ReverseWithCustomStruct) {
     }
   };
 
-  s21_list<Point> lst = {{1, 2}, {3, 4}, {5, 6}};
+  s21::list<Point> lst = {{1, 2}, {3, 4}, {5, 6}};
 
   lst.reverse();
 
@@ -175,13 +175,13 @@ TEST(ListReverseTest, ReverseWithCustomStruct) {
   EXPECT_EQ(lst.back().x, 1);
   EXPECT_EQ(lst.back().y, 2);
 
-  s21_list<Point> expected = {{5, 6}, {3, 4}, {1, 2}};
+  s21::list<Point> expected = {{5, 6}, {3, 4}, {1, 2}};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListReverseTest, ReverseComparedToStdList) {
   std::list<int> std_lst = {1, 2, 3, 4, 5};
-  s21_list<int> s21_lst = {1, 2, 3, 4, 5};
+  s21::list<int> s21_lst = {1, 2, 3, 4, 5};
 
   std_lst.reverse();
   s21_lst.reverse();
@@ -191,8 +191,8 @@ TEST(ListReverseTest, ReverseComparedToStdList) {
 }
 
 TEST(ListReverseTest, ReversePreservesElements) {
-  s21_list<int> original = {1, 2, 3, 4, 5};
-  s21_list<int> lst = original;
+  s21::list<int> original = {1, 2, 3, 4, 5};
+  s21::list<int> lst = original;
 
   // Сохраняем копию элементов
   std::vector<int> elements_before(lst.begin(), lst.end());
@@ -207,7 +207,7 @@ TEST(ListReverseTest, ReversePreservesElements) {
 }
 
 TEST(ListReverseTest, ReverseThenPushOperations) {
-  s21_list<int> lst = {1, 2, 3};
+  s21::list<int> lst = {1, 2, 3};
 
   lst.reverse();  // Становится {3, 2, 1}
 
@@ -219,12 +219,12 @@ TEST(ListReverseTest, ReverseThenPushOperations) {
   EXPECT_EQ(lst.front(), 0);
   EXPECT_EQ(lst.back(), 4);
 
-  s21_list<int> expected = {0, 3, 2, 1, 4};
+  s21::list<int> expected = {0, 3, 2, 1, 4};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListReverseTest, ReverseEmptyThenAdd) {
-  s21_list<int> lst;
+  s21::list<int> lst;
 
   lst.reverse();  // Реверс пустого списка
 
@@ -238,6 +238,6 @@ TEST(ListReverseTest, ReverseEmptyThenAdd) {
   EXPECT_EQ(lst.size(), 3);
 
   // Проверяем что список работает нормально
-  s21_list<int> expected = {1, 2, 3};
+  s21::list<int> expected = {1, 2, 3};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }

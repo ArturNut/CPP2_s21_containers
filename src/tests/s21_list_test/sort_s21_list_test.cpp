@@ -6,7 +6,7 @@
 #include "../../includes/s21_list.h"
 
 TEST(ListSortTest, SortEmptyList) {
-  s21_list<int> lst;
+  s21::list<int> lst;
 
   lst.sort();
 
@@ -15,7 +15,7 @@ TEST(ListSortTest, SortEmptyList) {
 }
 
 TEST(ListSortTest, SortSingleElement) {
-  s21_list<int> lst = {7};
+  s21::list<int> lst = {7};
 
   lst.sort();
 
@@ -24,57 +24,57 @@ TEST(ListSortTest, SortSingleElement) {
 }
 
 TEST(ListSortTest, SortAlreadySorted) {
-  s21_list<int> lst = {1, 2, 3, 4, 5};
+  s21::list<int> lst = {1, 2, 3, 4, 5};
 
   lst.sort();
 
   EXPECT_EQ(lst.size(), 5);
-  s21_list<int> expected = {1, 2, 3, 4, 5};
+  s21::list<int> expected = {1, 2, 3, 4, 5};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSortTest, SortReverseOrder) {
-  s21_list<int> lst = {5, 4, 3, 2, 1};
+  s21::list<int> lst = {5, 4, 3, 2, 1};
 
   lst.sort();
 
   EXPECT_EQ(lst.size(), 5);
-  s21_list<int> expected = {1, 2, 3, 4, 5};
+  s21::list<int> expected = {1, 2, 3, 4, 5};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSortTest, SortRandomOrder) {
-  s21_list<int> lst = {3, 1, 4, 1, 5, 9, 2, 6};
+  s21::list<int> lst = {3, 1, 4, 1, 5, 9, 2, 6};
 
   lst.sort();
 
   EXPECT_EQ(lst.size(), 8);
-  s21_list<int> expected = {1, 1, 2, 3, 4, 5, 6, 9};
+  s21::list<int> expected = {1, 1, 2, 3, 4, 5, 6, 9};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSortTest, SortWithDuplicates) {
-  s21_list<int> lst = {2, 2, 1, 1, 3, 3, 3, 2, 1};
+  s21::list<int> lst = {2, 2, 1, 1, 3, 3, 3, 2, 1};
 
   lst.sort();
 
   EXPECT_EQ(lst.size(), 9);
-  s21_list<int> expected = {1, 1, 1, 2, 2, 2, 3, 3, 3};
+  s21::list<int> expected = {1, 1, 1, 2, 2, 2, 3, 3, 3};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSortTest, SortWithStrings) {
-  s21_list<std::string> lst = {"banana", "apple", "cherry", "date"};
+  s21::list<std::string> lst = {"banana", "apple", "cherry", "date"};
 
   lst.sort();
 
   EXPECT_EQ(lst.size(), 4);
-  s21_list<std::string> expected = {"apple", "banana", "cherry", "date"};
+  s21::list<std::string> expected = {"apple", "banana", "cherry", "date"};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSortTest, SortLargeList) {
-  s21_list<int> lst;
+  s21::list<int> lst;
   const int size = 1000;
 
   // Заполняем в обратном порядке
@@ -95,13 +95,13 @@ TEST(ListSortTest, SortLargeList) {
 }
 
 TEST(ListSortTest, SortWithCustomComparator) {
-  s21_list<int> lst = {1, 2, 3, 4, 5};
+  s21::list<int> lst = {1, 2, 3, 4, 5};
 
   // Сортировка по убыванию
   lst.sort(std::greater<int>());
 
   EXPECT_EQ(lst.size(), 5);
-  s21_list<int> expected = {5, 4, 3, 2, 1};
+  s21::list<int> expected = {5, 4, 3, 2, 1};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
@@ -113,7 +113,7 @@ TEST(ListSortTest, SortCustomStruct) {
     bool operator<(const Product& other) const { return price < other.price; }
   };
 
-  s21_list<Product> lst = {{"Laptop", 999.99},
+  s21::list<Product> lst = {{"Laptop", 999.99},
                            {"Mouse", 19.99},
                            {"Keyboard", 49.99},
                            {"Monitor", 299.99}};
@@ -144,7 +144,7 @@ TEST(ListSortTest, SortStabilityCheck) {
     bool operator<(const Item& other) const { return value < other.value; }
   };
 
-  s21_list<Item> lst = {{2, 1}, {1, 2}, {2, 3}, {1, 4}, {3, 5}};
+  s21::list<Item> lst = {{2, 1}, {1, 2}, {2, 3}, {1, 4}, {3, 5}};
 
   lst.sort();
 
@@ -169,41 +169,41 @@ TEST(ListSortTest, SortStabilityCheck) {
 }
 
 TEST(ListSortTest, SortThenUnique) {
-  s21_list<int> lst = {3, 1, 2, 3, 1, 2, 3, 4, 4, 5};
+  s21::list<int> lst = {3, 1, 2, 3, 1, 2, 3, 4, 4, 5};
 
   lst.sort();    // {1, 1, 2, 2, 3, 3, 3, 4, 4, 5}
   lst.unique();  // {1, 2, 3, 4, 5}
 
   EXPECT_EQ(lst.size(), 5);
-  s21_list<int> expected = {1, 2, 3, 4, 5};
+  s21::list<int> expected = {1, 2, 3, 4, 5};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSortTest, UniqueThenSort) {
-  s21_list<int> lst = {3, 3, 1, 1, 2, 2, 4, 4, 5};
+  s21::list<int> lst = {3, 3, 1, 1, 2, 2, 4, 4, 5};
 
   lst.unique();  // Удалит только последовательные дубликаты: {3, 1, 2, 4, 5}
   lst.sort();    // {1, 2, 3, 4, 5}
 
   EXPECT_EQ(lst.size(), 5);
-  s21_list<int> expected = {1, 2, 3, 4, 5};
+  s21::list<int> expected = {1, 2, 3, 4, 5};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSortTest, SortMultipleTimes) {
-  s21_list<int> lst = {5, 3, 1, 4, 2};
+  s21::list<int> lst = {5, 3, 1, 4, 2};
 
   lst.sort();  // {1, 2, 3, 4, 5}
   lst.sort();  // Должен остаться отсортированным
 
   EXPECT_EQ(lst.size(), 5);
-  s21_list<int> expected = {1, 2, 3, 4, 5};
+  s21::list<int> expected = {1, 2, 3, 4, 5};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSortTest, SortComparedToStdList) {
   std::list<int> std_lst = {5, 3, 1, 4, 2};
-  s21_list<int> s21_lst = {5, 3, 1, 4, 2};
+  s21::list<int> s21_lst = {5, 3, 1, 4, 2};
 
   std_lst.sort();
   s21_lst.sort();
@@ -213,17 +213,17 @@ TEST(ListSortTest, SortComparedToStdList) {
 }
 
 TEST(ListSortTest, SortWithNegativeNumbers) {
-  s21_list<int> lst = {-3, 1, -5, 0, -1, 4, -2};
+  s21::list<int> lst = {-3, 1, -5, 0, -1, 4, -2};
 
   lst.sort();
 
   EXPECT_EQ(lst.size(), 7);
-  s21_list<int> expected = {-5, -3, -2, -1, 0, 1, 4};
+  s21::list<int> expected = {-5, -3, -2, -1, 0, 1, 4};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSortTest, IteratorValidityAfterSort) {
-  s21_list<int> lst = {3, 1, 4, 2};
+  s21::list<int> lst = {3, 1, 4, 2};
 
   // Итераторы становятся невалидными после sort!
   // Это нормальное поведение - sort может перемещать элементы

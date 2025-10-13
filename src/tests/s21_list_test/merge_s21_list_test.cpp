@@ -6,8 +6,8 @@
 #include "../../includes/s21_list.h"
 
 TEST(ListMergeTest, MergeTwoSortedLists) {
-  s21_list<int> list1 = {1, 3, 5};
-  s21_list<int> list2 = {2, 4, 6};
+  s21::list<int> list1 = {1, 3, 5};
+  s21::list<int> list2 = {2, 4, 6};
 
   list1.merge(list2);
 
@@ -15,39 +15,39 @@ TEST(ListMergeTest, MergeTwoSortedLists) {
   EXPECT_EQ(list2.size(), 0);
   EXPECT_EQ(list1.size(), 6);
 
-  s21_list<int> expected = {1, 2, 3, 4, 5, 6};
+  s21::list<int> expected = {1, 2, 3, 4, 5, 6};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
 TEST(ListMergeTest, MergeWithEmptyList) {
-  s21_list<int> list1 = {1, 2, 3};
-  s21_list<int> list2;
+  s21::list<int> list1 = {1, 2, 3};
+  s21::list<int> list2;
 
   list1.merge(list2);
 
   EXPECT_TRUE(list2.empty());
   EXPECT_EQ(list1.size(), 3);
 
-  s21_list<int> expected = {1, 2, 3};
+  s21::list<int> expected = {1, 2, 3};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
 TEST(ListMergeTest, MergeEmptyWithNonEmpty) {
-  s21_list<int> list1;
-  s21_list<int> list2 = {1, 2, 3};
+  s21::list<int> list1;
+  s21::list<int> list2 = {1, 2, 3};
 
   list1.merge(list2);
 
   EXPECT_TRUE(list2.empty());
   EXPECT_EQ(list1.size(), 3);
 
-  s21_list<int> expected = {1, 2, 3};
+  s21::list<int> expected = {1, 2, 3};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
 TEST(ListMergeTest, MergeTwoEmptyLists) {
-  s21_list<int> list1;
-  s21_list<int> list2;
+  s21::list<int> list1;
+  s21::list<int> list2;
 
   list1.merge(list2);
 
@@ -56,60 +56,60 @@ TEST(ListMergeTest, MergeTwoEmptyLists) {
 }
 
 TEST(ListMergeTest, MergeListsWithDuplicates) {
-  s21_list<int> list1 = {1, 3, 3, 5};
-  s21_list<int> list2 = {2, 3, 4, 6};
+  s21::list<int> list1 = {1, 3, 3, 5};
+  s21::list<int> list2 = {2, 3, 4, 6};
 
   list1.merge(list2);
 
   EXPECT_TRUE(list2.empty());
   EXPECT_EQ(list1.size(), 8);
 
-  s21_list<int> expected = {1, 2, 3, 3, 3, 4, 5, 6};
+  s21::list<int> expected = {1, 2, 3, 3, 3, 4, 5, 6};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
 TEST(ListMergeTest, MergeAlreadyMerged) {
-  s21_list<int> list1 = {1, 2, 3};
-  s21_list<int> list2 = {4, 5, 6};
+  s21::list<int> list1 = {1, 2, 3};
+  s21::list<int> list2 = {4, 5, 6};
 
   list1.merge(list2);
 
   EXPECT_TRUE(list2.empty());
   EXPECT_EQ(list1.size(), 6);
 
-  s21_list<int> expected = {1, 2, 3, 4, 5, 6};
+  s21::list<int> expected = {1, 2, 3, 4, 5, 6};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
 TEST(ListMergeTest, MergeWithSingleElement) {
-  s21_list<int> list1 = {1, 2, 4, 5};
-  s21_list<int> list2 = {3};
+  s21::list<int> list1 = {1, 2, 4, 5};
+  s21::list<int> list2 = {3};
 
   list1.merge(list2);
 
   EXPECT_TRUE(list2.empty());
   EXPECT_EQ(list1.size(), 5);
 
-  s21_list<int> expected = {1, 2, 3, 4, 5};
+  s21::list<int> expected = {1, 2, 3, 4, 5};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
 TEST(ListMergeTest, MergeIntoMiddle) {
-  s21_list<int> list1 = {1, 5};
-  s21_list<int> list2 = {2, 3, 4};
+  s21::list<int> list1 = {1, 5};
+  s21::list<int> list2 = {2, 3, 4};
 
   list1.merge(list2);
 
   EXPECT_TRUE(list2.empty());
   EXPECT_EQ(list1.size(), 5);
 
-  s21_list<int> expected = {1, 2, 3, 4, 5};
+  s21::list<int> expected = {1, 2, 3, 4, 5};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
 TEST(ListMergeTest, MergeDescendingOrder) {
-  s21_list<int> list1 = {5, 3, 1};
-  s21_list<int> list2 = {6, 4, 2};
+  s21::list<int> list1 = {5, 3, 1};
+  s21::list<int> list2 = {6, 4, 2};
 
   // Используем компаратор для сортировки по убыванию
   list1.merge(list2, std::greater<int>());
@@ -117,7 +117,7 @@ TEST(ListMergeTest, MergeDescendingOrder) {
   EXPECT_TRUE(list2.empty());
   EXPECT_EQ(list1.size(), 6);
 
-  s21_list<int> expected = {6, 5, 4, 3, 2, 1};
+  s21::list<int> expected = {6, 5, 4, 3, 2, 1};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
@@ -129,8 +129,8 @@ TEST(ListMergeTest, MergeWithCustomComparator) {
     bool operator<(const Person& other) const { return age < other.age; }
   };
 
-  s21_list<Person> list1 = {{"Alice", 25}, {"Charlie", 30}};
-  s21_list<Person> list2 = {{"Bob", 27}, {"David", 35}};
+  s21::list<Person> list1 = {{"Alice", 25}, {"Charlie", 30}};
+  s21::list<Person> list2 = {{"Bob", 27}, {"David", 35}};
 
   list1.merge(list2);
 
@@ -153,20 +153,20 @@ TEST(ListMergeTest, MergeWithCustomComparator) {
 }
 
 TEST(ListMergeTest, MergeSelf) {
-  s21_list<int> list1 = {1, 2, 3};
+  s21::list<int> list1 = {1, 2, 3};
 
   // Попытка слияния с самим собой
   list1.merge(list1);
 
   // Список должен остаться неизменным
   EXPECT_EQ(list1.size(), 3);
-  s21_list<int> expected = {1, 2, 3};
+  s21::list<int> expected = {1, 2, 3};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
 TEST(ListMergeTest, MergeLargeLists) {
-  s21_list<int> list1;
-  s21_list<int> list2;
+  s21::list<int> list1;
+  s21::list<int> list2;
 
   // Заполняем списки
   for (int i = 0; i < 1000; i += 2) {
@@ -189,21 +189,21 @@ TEST(ListMergeTest, MergeLargeLists) {
 }
 
 TEST(ListMergeTest, MergeStrings) {
-  s21_list<std::string> list1 = {"apple", "cherry"};
-  s21_list<std::string> list2 = {"banana", "date"};
+  s21::list<std::string> list1 = {"apple", "cherry"};
+  s21::list<std::string> list2 = {"banana", "date"};
 
   list1.merge(list2);
 
   EXPECT_TRUE(list2.empty());
   EXPECT_EQ(list1.size(), 4);
 
-  s21_list<std::string> expected = {"apple", "banana", "cherry", "date"};
+  s21::list<std::string> expected = {"apple", "banana", "cherry", "date"};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }
 
 // TEST(ListMergeTest, MergeWithReverseOrder) {
-//     s21_list<int> list1 = {1, 2, 3};        // Уже отсортирован
-//     s21_list<int> list2 = {6, 5, 4};        // В обратном порядке
+//     s21::list<int> list1 = {1, 2, 3};        // Уже отсортирован
+//     s21::list<int> list2 = {6, 5, 4};        // В обратном порядке
 
 //     list1.merge(list2);
 
@@ -218,13 +218,13 @@ TEST(ListMergeTest, MergeStrings) {
 //     EXPECT_EQ(*(++++++++++list1.begin()), 6);
 
 //     // Результат должен быть отсортирован
-//     s21_list<int> expected = {1, 2, 3, 4, 5, 6};
+//     s21::list<int> expected = {1, 2, 3, 4, 5, 6};
 //     EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 // }
 
 TEST(ListMergeTest, IteratorValidityAfterMerge) {
-  s21_list<int> list1 = {1, 3, 5};
-  s21_list<int> list2 = {2, 4, 6};
+  s21::list<int> list1 = {1, 3, 5};
+  s21::list<int> list2 = {2, 4, 6};
 
   auto it1 = list1.begin();
   auto it2 = list2.begin();
@@ -239,14 +239,14 @@ TEST(ListMergeTest, IteratorValidityAfterMerge) {
 }
 
 TEST(ListMergeTest, MergeWithEqualElements) {
-  s21_list<int> list1 = {1, 2, 2, 5};
-  s21_list<int> list2 = {2, 2, 3, 4};
+  s21::list<int> list1 = {1, 2, 2, 5};
+  s21::list<int> list2 = {2, 2, 3, 4};
 
   list1.merge(list2);
 
   EXPECT_TRUE(list2.empty());
   EXPECT_EQ(list1.size(), 8);
 
-  s21_list<int> expected = {1, 2, 2, 2, 2, 3, 4, 5};
+  s21::list<int> expected = {1, 2, 2, 2, 2, 3, 4, 5};
   EXPECT_TRUE(std::equal(list1.begin(), list1.end(), expected.begin()));
 }

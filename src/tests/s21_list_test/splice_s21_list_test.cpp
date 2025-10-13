@@ -5,12 +5,12 @@
 #include "../../includes/s21_list.h"
 
 TEST(ListSpliceTest, SpliceEntireListToEmpty) {
-  s21_list<int> source = {1, 2, 3};
-  s21_list<int> destination;
+  s21::list<int> source = {1, 2, 3};
+  s21::list<int> destination;
   EXPECT_TRUE(destination.empty());
   EXPECT_EQ(destination.size(), 0);
-  EXPECT_EQ(destination.begin(), s21_list<int>::iterator());
-  EXPECT_EQ(destination.end(), s21_list<int>::iterator());
+  EXPECT_EQ(destination.begin(), s21::list<int>::iterator());
+  EXPECT_EQ(destination.end(), s21::list<int>::iterator());
 
   EXPECT_FALSE(source.empty());
   EXPECT_EQ(source.size(), 3);
@@ -27,22 +27,22 @@ TEST(ListSpliceTest, SpliceEntireListToEmpty) {
 }
 
 TEST(ListSpliceTest, SpliceEntireListToBeginning) {
-  s21_list<int> source = {4, 5, 6};
-  s21_list<int> destination = {1, 2, 3};
+  s21::list<int> source = {4, 5, 6};
+  s21::list<int> destination = {1, 2, 3};
 
   destination.splice(destination.begin(), source);
 
   EXPECT_TRUE(source.empty());
   EXPECT_EQ(destination.size(), 6);
 
-  s21_list<int> expected = {4, 5, 6, 1, 2, 3};
+  s21::list<int> expected = {4, 5, 6, 1, 2, 3};
   EXPECT_TRUE(
       std::equal(destination.begin(), destination.end(), expected.begin()));
 }
 
 TEST(ListSpliceTest, SpliceEntireListToMiddle) {
-  s21_list<int> source = {4, 5};
-  s21_list<int> destination = {1, 2, 3, 6};
+  s21::list<int> source = {4, 5};
+  s21::list<int> destination = {1, 2, 3, 6};
 
   auto pos = destination.begin();
   std::advance(pos, 2);  // Позиция перед элементом 3
@@ -53,7 +53,7 @@ TEST(ListSpliceTest, SpliceEntireListToMiddle) {
   EXPECT_TRUE(source.empty());
   EXPECT_EQ(destination.size(), 6);
 
-  s21_list<int> expected = {1, 2, 4, 5, 3, 6};
+  s21::list<int> expected = {1, 2, 4, 5, 3, 6};
 
   EXPECT_EQ(*(destination.begin()), 1);
   EXPECT_EQ(*(++destination.begin()), 2);
@@ -68,22 +68,22 @@ TEST(ListSpliceTest, SpliceEntireListToMiddle) {
 }
 
 TEST(ListSpliceTest, SpliceEntireListToEnd) {
-  s21_list<int> source = {4, 5, 6};
-  s21_list<int> destination = {1, 2, 3};
+  s21::list<int> source = {4, 5, 6};
+  s21::list<int> destination = {1, 2, 3};
 
   destination.splice(destination.end(), source);
 
   EXPECT_TRUE(source.empty());
   EXPECT_EQ(destination.size(), 6);
 
-  s21_list<int> expected = {1, 2, 3, 4, 5, 6};
+  s21::list<int> expected = {1, 2, 3, 4, 5, 6};
   EXPECT_TRUE(
       std::equal(destination.begin(), destination.end(), expected.begin()));
 }
 
 TEST(ListSpliceTest, SpliceSingleElement) {
-  s21_list<int> source = {42};
-  s21_list<int> destination = {1, 2, 3};
+  s21::list<int> source = {42};
+  s21::list<int> destination = {1, 2, 3};
 
   destination.splice(destination.begin(), source, source.begin());
 
@@ -93,8 +93,8 @@ TEST(ListSpliceTest, SpliceSingleElement) {
 }
 
 TEST(ListSpliceTest, SpliceElementRange) {
-  s21_list<int> source = {1, 2, 3, 4, 5};
-  s21_list<int> destination = {10, 20};
+  s21::list<int> source = {1, 2, 3, 4, 5};
+  s21::list<int> destination = {10, 20};
 
   auto first = source.begin();
   std::advance(first, 1);  // Элемент 2
@@ -120,8 +120,8 @@ TEST(ListSpliceTest, SpliceElementRange) {
   EXPECT_EQ(*(source.begin()), 1);
   EXPECT_EQ(*(++source.begin()), 5);
 
-  s21_list<int> expected_source = {1, 5};
-  s21_list<int> expected_destination = {10, 20, 2, 3, 4};
+  s21::list<int> expected_source = {1, 5};
+  s21::list<int> expected_destination = {10, 20, 2, 3, 4};
   EXPECT_TRUE(
       std::equal(source.begin(), source.end(), expected_source.begin()));
   EXPECT_TRUE(std::equal(destination.begin(), destination.end(),
@@ -129,8 +129,8 @@ TEST(ListSpliceTest, SpliceElementRange) {
 }
 
 TEST(ListSpliceTest, SpliceFromEmptyList) {
-  s21_list<int> source;
-  s21_list<int> destination = {1, 2, 3};
+  s21::list<int> source;
+  s21::list<int> destination = {1, 2, 3};
 
   destination.splice(destination.begin(), source);
 
@@ -139,8 +139,8 @@ TEST(ListSpliceTest, SpliceFromEmptyList) {
 }
 
 TEST(ListSpliceTest, SpliceToEmptyListWithRange) {
-  s21_list<int> source = {1, 2, 3};
-  s21_list<int> destination;
+  s21::list<int> source = {1, 2, 3};
+  s21::list<int> destination;
 
   destination.splice(destination.begin(), source, source.begin(), source.end());
 
@@ -151,18 +151,18 @@ TEST(ListSpliceTest, SpliceToEmptyListWithRange) {
 }
 
 TEST(ListSpliceTest, SpliceSelf) {
-  s21_list<int> lst = {1, 2, 3, 4, 5};
+  s21::list<int> lst = {1, 2, 3, 4, 5};
 
   // Splice самого в себя - должно остаться без изменений
   lst.splice(lst.begin(), lst);
 
   EXPECT_EQ(lst.size(), 5);
-  s21_list<int> expected = {1, 2, 3, 4, 5};
+  s21::list<int> expected = {1, 2, 3, 4, 5};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSpliceTest, SpliceRangeFromSelf) {
-  s21_list<int> lst = {1, 2, 3, 4, 5};
+  s21::list<int> lst = {1, 2, 3, 4, 5};
 
   auto first = lst.begin();
   std::advance(first, 1);  // Элемент 2
@@ -172,14 +172,14 @@ TEST(ListSpliceTest, SpliceRangeFromSelf) {
   lst.splice(lst.begin(), lst, first, last);
 
   EXPECT_EQ(lst.size(), 5);
-  s21_list<int> expected = {2, 3, 4, 1, 5};
+  s21::list<int> expected = {2, 3, 4, 1, 5};
   EXPECT_TRUE(std::equal(lst.begin(), lst.end(), expected.begin()));
 }
 
 TEST(ListSpliceTest, SpliceMultipleTimes) {
-  s21_list<int> source1 = {1, 2};
-  s21_list<int> source2 = {3, 4};
-  s21_list<int> destination = {5, 6};
+  s21::list<int> source1 = {1, 2};
+  s21::list<int> source2 = {3, 4};
+  s21::list<int> destination = {5, 6};
 
   destination.splice(destination.begin(), source1);
   destination.splice(destination.end(), source2);
@@ -188,14 +188,14 @@ TEST(ListSpliceTest, SpliceMultipleTimes) {
   EXPECT_TRUE(source2.empty());
   EXPECT_EQ(destination.size(), 6);
 
-  s21_list<int> expected = {1, 2, 5, 6, 3, 4};
+  s21::list<int> expected = {1, 2, 5, 6, 3, 4};
   EXPECT_TRUE(
       std::equal(destination.begin(), destination.end(), expected.begin()));
 }
 
 TEST(ListSpliceTest, SpliceWithStrings) {
-  s21_list<std::string> source = {"hello", "world"};
-  s21_list<std::string> destination = {"test"};
+  s21::list<std::string> source = {"hello", "world"};
+  s21::list<std::string> destination = {"test"};
 
   destination.splice(destination.begin(), source);
 
@@ -206,8 +206,8 @@ TEST(ListSpliceTest, SpliceWithStrings) {
 }
 
 TEST(ListSpliceTest, IteratorValidityAfterSplice) {
-  s21_list<int> source = {1, 2, 3};
-  s21_list<int> destination = {4, 5};
+  s21::list<int> source = {1, 2, 3};
+  s21::list<int> destination = {4, 5};
 
   auto source_it = source.begin();
   auto dest_it = destination.begin();
@@ -227,8 +227,8 @@ TEST(ListSpliceTest, IteratorValidityAfterSplice) {
 }
 
 TEST(ListSpliceTest, SpliceEmptyRange) {
-  s21_list<int> source = {1, 2, 3};
-  s21_list<int> destination = {4, 5};
+  s21::list<int> source = {1, 2, 3};
+  s21::list<int> destination = {4, 5};
 
   auto first = source.begin();
   auto last = source.begin();  // Пустой диапазон
@@ -240,8 +240,8 @@ TEST(ListSpliceTest, SpliceEmptyRange) {
 }
 
 TEST(ListSpliceTest, SpliceSingleElementToDifferentPosition) {
-  s21_list<int> source = {1, 2, 3, 4, 5};
-  s21_list<int> destination = {10, 20, 30};
+  s21::list<int> source = {1, 2, 3, 4, 5};
+  s21::list<int> destination = {10, 20, 30};
 
   auto element_to_move = source.begin();
   std::advance(element_to_move, 2);  // Элемент 3
@@ -255,8 +255,8 @@ TEST(ListSpliceTest, SpliceSingleElementToDifferentPosition) {
 }
 
 TEST(ListSpliceTest, MassSplicePerformance) {
-  s21_list<int> source;
-  s21_list<int> destination;
+  s21::list<int> source;
+  s21::list<int> destination;
 
   // Заполняем списки
   for (int i = 0; i < 1000; ++i) {

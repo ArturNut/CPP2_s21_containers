@@ -3,13 +3,13 @@
 #include <gtest/gtest.h>
 
 TEST(QueueTest, DefaultConstructor) {
-  s21_queue<int> v;
+  s21::queue<int> v;
   EXPECT_TRUE(v.empty());
   EXPECT_EQ(v.size(), 0);
 }
 
 TEST(QueueTest, ConstructorInitList) {
-  s21_queue<int> v1 = {1, 2, 3};
+  s21::queue<int> v1 = {1, 2, 3};
 
   EXPECT_EQ(v1.size(), 3);
   EXPECT_EQ(v1.front(), 1);
@@ -18,8 +18,8 @@ TEST(QueueTest, ConstructorInitList) {
 }
 
 TEST(QueueTest, CopyConstructor) {
-  s21_queue<int> v1 = {1, 2, 3};
-  s21_queue<int> v2 = v1;
+  s21::queue<int> v1 = {1, 2, 3};
+  s21::queue<int> v2 = v1;
 
   EXPECT_EQ(v1.size(), v2.size());
   EXPECT_EQ(v1.front(), v2.front());
@@ -29,8 +29,8 @@ TEST(QueueTest, CopyConstructor) {
 }
 
 TEST(QueueTest, MoveConstructor) {
-  s21_queue<int> v1 = {1, 2, 3};
-  s21_queue<int> v2 = std::move(v1);
+  s21::queue<int> v1 = {1, 2, 3};
+  s21::queue<int> v2 = std::move(v1);
 
   EXPECT_EQ(v2.size(), 3);
   EXPECT_EQ(v1.size(), 0);
@@ -39,8 +39,8 @@ TEST(QueueTest, MoveConstructor) {
 }
 
 TEST(QueueTest, OperatorCopy) {
-  s21_queue<int> v1 = {1, 2, 3};
-  s21_queue<int> v2 = {4, 5, 6, 7, 8};
+  s21::queue<int> v1 = {1, 2, 3};
+  s21::queue<int> v2 = {4, 5, 6, 7, 8};
   v2 = v1;
 
   EXPECT_EQ(v1.size(), v2.size());
@@ -57,8 +57,8 @@ TEST(QueueTest, OperatorCopy) {
 }
 
 TEST(QueueTest, OperatorMove) {
-  s21_queue<int> v1 = {1, 2, 3};
-  s21_queue<int> v2 = {4, 5, 6, 7, 8};
+  s21::queue<int> v1 = {1, 2, 3};
+  s21::queue<int> v2 = {4, 5, 6, 7, 8};
   v2 = std::move(v1);
 
   EXPECT_EQ(v2.size(), 3);
@@ -68,7 +68,7 @@ TEST(QueueTest, OperatorMove) {
 }
 
 TEST(QueueTest, OperatorInitList) {
-  s21_queue<int> v2 = {1, 2, 3};
+  s21::queue<int> v2 = {1, 2, 3};
   v2 = {4, 5, 6, 7, 8};
 
   EXPECT_EQ(v2.size(), 5);
@@ -76,7 +76,7 @@ TEST(QueueTest, OperatorInitList) {
 }
 
 TEST(QueueTest, Front) {
-  s21_queue<int> v = {1, 2, 3};
+  s21::queue<int> v = {1, 2, 3};
 
   EXPECT_EQ(v.front(), 1);
   v.pop();
@@ -90,7 +90,7 @@ TEST(QueueTest, Front) {
 }
 
 TEST(QueueTest, FrontConst) {
-  const s21_queue<int> v = {1, 2, 3};
+  const s21::queue<int> v = {1, 2, 3};
 
   EXPECT_EQ(v.front(), 1);
   EXPECT_EQ(v.size(), 3);
@@ -101,7 +101,7 @@ TEST(QueueTest, PushCopy) {
   int a = 1;
   int b = 2;
   int c = 3;
-  s21_queue<int> v;
+  s21::queue<int> v;
   v.push(a);
   EXPECT_EQ(v.back(), 1);
   v.push(b);
@@ -113,7 +113,7 @@ TEST(QueueTest, PushCopy) {
 }
 
 TEST(QueueTest, PushMove) {
-  s21_queue<int> v;
+  s21::queue<int> v;
   v.push(1);
   EXPECT_EQ(v.back(), 1);
   v.push(2);
@@ -125,7 +125,7 @@ TEST(QueueTest, PushMove) {
 }
 
 TEST(QueueTest, Pop) {
-  s21_queue<int> v = {1, 2, 3};
+  s21::queue<int> v = {1, 2, 3};
 
   EXPECT_EQ(v.front(), 1);
   v.pop();
@@ -140,25 +140,25 @@ TEST(QueueTest, Pop) {
 
 TEST(QueueTest, DifferentTypes) {
   // Test with primitive types
-  s21_queue<double> v1 = {1.1, 2.2, 3.3};
+  s21::queue<double> v1 = {1.1, 2.2, 3.3};
   EXPECT_DOUBLE_EQ(v1.front(), 1.1);
 
   // Test with strings
-  s21_queue<std::string> v2 = {"hello", "world"};
+  s21::queue<std::string> v2 = {"hello", "world"};
   EXPECT_EQ(v2.front(), "hello");
 
   // Test with custom struct
   struct Point {
     int x, y;
   };
-  s21_queue<Point> v3 = {{1, 2}, {3, 4}};
+  s21::queue<Point> v3 = {{1, 2}, {3, 4}};
   EXPECT_EQ(v3.front().x, 1);
   EXPECT_EQ(v3.front().y, 2);
 }
 
 TEST(QueueTest, Swap) {
-  s21_queue<int> v1 = {1, 2, 3};
-  s21_queue<int> v2;
+  s21::queue<int> v1 = {1, 2, 3};
+  s21::queue<int> v2;
   v2.swap(v1);
 
   EXPECT_EQ(v1.size(), 0);
@@ -169,7 +169,7 @@ TEST(QueueTest, Swap) {
 }
 
 TEST(QueueTest, InsertManyBack) {
-  s21_queue<std::string> v;
+  s21::queue<std::string> v;
   v.insert_many_back("hello");
 
   EXPECT_EQ(v.size(), 1);
