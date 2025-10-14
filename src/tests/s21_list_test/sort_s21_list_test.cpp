@@ -114,9 +114,9 @@ TEST(ListSortTest, SortCustomStruct) {
   };
 
   s21::list<Product> lst = {{"Laptop", 999.99},
-                           {"Mouse", 19.99},
-                           {"Keyboard", 49.99},
-                           {"Monitor", 299.99}};
+                            {"Mouse", 19.99},
+                            {"Keyboard", 49.99},
+                            {"Monitor", 299.99}};
 
   lst.sort();
 

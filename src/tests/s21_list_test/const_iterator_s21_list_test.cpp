@@ -65,8 +65,7 @@ TEST(ListConstIteratorTest, UsingTypeAliases) {
 
 TEST(ListConstIteratorTest, UsingTypeAliasesIteratorCategory) {
   // Проверка что наш iterator - bidirectional
-  static_assert(
-      std::is_same_v<std::iterator_traits<const s21::list<int>::const_iterator>::
-                         iterator_category,
-                     std::bidirectional_iterator_tag>);
+  static_assert(std::is_same_v<std::iterator_traits<const s21::list<
+                                   int>::const_iterator>::iterator_category,
+                               std::bidirectional_iterator_tag>);
 }
