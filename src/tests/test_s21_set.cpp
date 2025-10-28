@@ -3,7 +3,7 @@
 
 #include <set>
 
-#include "s21_set.h"
+#include "../includes/s21_set.h"
 
 TEST(SetTest, Constructor_default) {
   s21::set<int> m;

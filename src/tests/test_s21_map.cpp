@@ -3,7 +3,7 @@
 
 #include <map>
 
-#include "s21_map.h"
+#include "../includes/s21_map.h"
 TEST(MapTest, Constructor_default) {
   s21::map<int, int> m;
   EXPECT_EQ(m.size(), 0);

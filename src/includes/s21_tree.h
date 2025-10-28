@@ -12,6 +12,9 @@ class S21Tree {
   template <typename K>
   friend class set;
 
+  template <typename K>
+  friend class multiset;
+
   Node *root;
   Node *deleted;
   size_t size;
@@ -30,7 +33,6 @@ class S21Tree {
       root = new_node;
       root->color = BLACK;
       root->parent = nullptr;
-      new_node = nullptr;
     } else {
       Node *temp_node = root;
       Node *temp_prev_node = nullptr;
@@ -69,6 +71,13 @@ class S21Tree {
       node->left = deleted;
     }
     deleted = node;
+  }
+
+  Node *getDelNode() {
+    Node *node = deleted;
+    deleted = node->left;
+    node->left = nullptr;
+    return node;
   }
 
   void DeleteDelList() {
