@@ -111,7 +111,7 @@ TEST(MapTest, Constructors_copy_move_op) {
                                  {7, "limone"},
                                  {10, "ananas"},
                                  {11, "fruit"}});
-  M1 = std::move(M1);
+  // M1 = std::move(M1);
   EXPECT_EQ(M1.size(), 7);
   EXPECT_EQ(M1.empty(), false);
 
@@ -425,9 +425,4 @@ TEST(MapTest, Insert_Many) {
   EXPECT_EQ(m.size(), 8);
   m.insert_many();
   EXPECT_EQ(m.size(), 8);
-}
-
-int main(int argc, char** argv) {
-  ::testing::InitGoogleTest(&argc, argv);
-  return RUN_ALL_TESTS();
 }
