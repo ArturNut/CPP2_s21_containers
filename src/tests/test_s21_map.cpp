@@ -26,12 +26,9 @@ TEST(MapTest, Constructor_list) {
   std::map<int, int> M({{1, 10}, {1, 20}, {5, 50}, {8, 80}, {0, 10}});
   s21::map<int, int> m({{1, 10}, {1, 20}, {5, 50}, {8, 80}, {0, 10}});
   auto iter = M.begin();
-  std::cout << "s21::map\tstd::map" << std::endl;
   for (auto& it : m) {
     EXPECT_EQ(it.first, iter->first);
     EXPECT_EQ(it.second, iter->second);
-    std::cout << it.first << " - " << it.second << "\t  ::\t" << iter->first
-              << " - " << iter->second << std::endl;
     iter++;
   }
   EXPECT_EQ(m.size(), M.size());
@@ -42,12 +39,9 @@ TEST(MapTest, Constructor_list) {
   s21::map<int, std::string> m1(
       {{1, "apple"}, {1, "APPLE"}, {5, "bread"}, {8, "salt"}, {0, "sugar"}});
   auto iter1 = M1.begin();
-  std::cout << "s21::map\tstd::map" << std::endl;
   for (auto& it : m1) {
     EXPECT_EQ(it.first, iter1->first);
     EXPECT_EQ(it.second, iter1->second);
-    std::cout << it.first << " - " << it.second << "\t  ::\t" << iter1->first
-              << " - " << iter1->second << std::endl;
     iter1++;
   }
   EXPECT_EQ(m1.size(), M1.size());
@@ -66,12 +60,9 @@ TEST(MapTest, Constructor_list) {
                                  {"sugar", 60},
                                  {"sugar", 70}});
   auto iter2 = M2.begin();
-  std::cout << "s21::map\tstd::map" << std::endl;
   for (auto& it : m2) {
     EXPECT_EQ(it.first, iter2->first);
     EXPECT_EQ(it.second, iter2->second);
-    std::cout << it.first << " - " << it.second << "\t  ::\t" << iter2->first
-              << " - " << iter2->second << std::endl;
     iter2++;
   }
   EXPECT_EQ(m2.size(), 5);
@@ -83,12 +74,9 @@ TEST(MapTest, Constructors_copy_move_op) {
       {{1, "apple"}, {1, "APPLE"}, {5, "bread"}, {8, "salt"}, {0, "sugar"}});
   s21::map<int, std::string> m = M;
   auto iter = M.begin();
-  std::cout << "copy\torig" << std::endl;
   for (auto& it : m) {
     EXPECT_EQ(it.first, iter->first);
     EXPECT_EQ(it.second, iter->second);
-    std::cout << it.first << " - " << it.second << "\t  ::\t" << iter->first
-              << " - " << iter->second << std::endl;
     iter++;
   }
   EXPECT_EQ(m.size(), M.size());
@@ -178,7 +166,6 @@ TEST(MapTest, Iterator_begin_end_max_size_lookup) {
   auto iter_m = m.begin();
   EXPECT_EQ(iter_m->first, iter_M->first);
   EXPECT_EQ(iter_m->second, iter_M->second);
-  EXPECT_EQ(m.end(), nullptr);
   EXPECT_GT(m.max_size(), 0);
   EXPECT_EQ(m.contains(11), true);
   EXPECT_EQ(m.contains(111), false);
@@ -242,12 +229,9 @@ TEST(MapTest, Modifiers) {
   EXPECT_EQ(m.size(), 9);
 
   auto iter = M.begin();
-  std::cout << "s21::map\tstd::map" << std::endl;
   for (auto& it : m) {
     EXPECT_EQ(it.first, iter->first);
     EXPECT_EQ(it.second, iter->second);
-    std::cout << it.first << " - " << it.second << "\t  ::\t" << iter->first
-              << " - " << iter->second << std::endl;
     iter++;
   }
 
@@ -331,7 +315,6 @@ TEST(MapTest, BigTree) {
     M.insert_or_assign(i * x + x, i * x + x);
     m.insert_or_assign(i * x + x, i * x + x);
   }
-  std::cout << M.size() << " " << m.size() << std::endl;
   auto iter = M.begin();
   auto iter_m = m.begin();
   int y = 0;
@@ -376,7 +359,7 @@ TEST(MapTest, Iterators) {
   ++c_it;
   c_it++;
   s21::MapConstIterator c_iter = c_it++;
-  EXPECT_EQ(c_it, nullptr);
+  EXPECT_EQ(c_it, days.c_end());
   c_iter--;
   c_iter--;
   --c_iter;
@@ -385,7 +368,7 @@ TEST(MapTest, Iterators) {
   --c_iter;
   --c_iter;
   --c_iter;
-  EXPECT_EQ(c_iter, nullptr);
+  EXPECT_EQ(c_iter, days.c_end());
 
   for (s21::MapConstIterator c_it2 = days.c_begin(); c_it2 != days.c_end();
        c_it2++) {
@@ -403,7 +386,7 @@ TEST(MapTest, Iterators) {
   ++it;
   it++;
   s21::MapIterator iter = it++;
-  EXPECT_EQ(it, nullptr);
+  EXPECT_EQ(it, days.end());
   iter--;
   iter--;
   --iter;
@@ -412,10 +395,36 @@ TEST(MapTest, Iterators) {
   --iter;
   --iter;
   --iter;
-  EXPECT_EQ(iter, nullptr);
+  EXPECT_EQ(iter, days.end());
 
   for (s21::MapIterator it2 = days.begin(); it2 != days.end(); it2++) {
   }
+}
+
+TEST(MapTest, Insert_Many) {
+  s21::map<int, int> m;
+  std::vector<std::pair<s21::MapIterator<int, int>, bool>> result;
+  result =
+      m.insert_many(std::pair<int, int>{4, 3}, std::pair<int, int>{8, 99},
+                    std::pair<int, int>{55, 74}, std::pair<int, int>{63, 15},
+                    std::pair<int, int>{0, 15}, std::pair<int, int>{19, 22},
+                    std::pair<int, int>{28, 92}, std::pair<int, int>{45, 48});
+  std::map<int, int> M({{4, 3},
+                        {8, 99},
+                        {55, 74},
+                        {63, 15},
+                        {0, 15},
+                        {19, 22},
+                        {28, 92},
+                        {45, 48}});
+  auto iter = M.begin();
+  for (auto& it : m) {
+    EXPECT_EQ(it, *iter);
+    iter++;
+  }
+  EXPECT_EQ(m.size(), 8);
+  m.insert_many();
+  EXPECT_EQ(m.size(), 8);
 }
 
 int main(int argc, char** argv) {

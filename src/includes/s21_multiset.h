@@ -36,8 +36,9 @@ class multiset {
     Node *left;
     Node *right;
     Node *equal;
-    Node(Key key_, Color color_ = RED, Node *parent_ = nullptr,
-         Node *left_ = nullptr, Node *right_ = nullptr, Node *equal_ = nullptr)
+    explicit Node(Key key_, Color color_ = RED, Node *parent_ = nullptr,
+                  Node *left_ = nullptr, Node *right_ = nullptr,
+                  Node *equal_ = nullptr)
         : key(key_),
           color(color_),
           parent(parent_),
@@ -52,13 +53,13 @@ class multiset {
   multiset() {}
 
   multiset(std::initializer_list<value_type> const &items) {
-    for (auto &item : items) {
+    for (const auto &item : items) {
       insert(item);
     }
   }
 
   multiset(const multiset &s) {
-    for (auto &i : s) {
+    for (const auto &i : s) {
       insert(i);
     }
   }
@@ -102,7 +103,7 @@ class multiset {
   void clear() {
     auto it = begin();
     for (auto iter = it; iter != end();) {
-      it++;
+      ++it;
       if (iter.node_->equal) {
         if (iter.node_->right) {
           iter.node_->equal->right = iter.node_->right;
@@ -144,7 +145,7 @@ class multiset {
 
   void merge(multiset &other) {
     if (this == &other) return;
-    for (auto iter = other.begin(); iter != other.end(); iter++) {
+    for (auto iter = other.begin(); iter != other.end(); ++iter) {
       insert(*iter);
     }
     other.clear();
@@ -223,9 +224,9 @@ class multiset {
     size_type count = 0;
     Node *node = tree.SearchNode(key);
     if (node) {
-      count++;
+      ++count;
       while (node->equal) {
-        count++;
+        ++count;
         node = node->equal;
       }
     }
@@ -233,15 +234,15 @@ class multiset {
   }
 
   std::pair<iterator, iterator> equal_range(const Key &key) {
-    Node *start = tree.SearchNode(key);
-    Node *end = nullptr;
-    if (start) {
-      end = start;
-      while (end->equal) {
-        end = end->equal;
+    Node *start_n = tree.SearchNode(key);
+    Node *end_n = nullptr;
+    if (start_n) {
+      end_n = start_n;
+      while (end_n->equal) {
+        end_n = end_n->equal;
       }
     }
-    return {iterator(start), iterator(end)};
+    return {iterator(start_n), iterator(end_n)};
   }
 
   iterator lower_bound(const Key &key) {
@@ -348,7 +349,7 @@ class MultisetIterator {
   using difference_type = std::ptrdiff_t;
   using iterator_category = std::bidirectional_iterator_tag;
 
-  MultisetIterator(typename multiset<Key>::Node *node = nullptr)
+  explicit MultisetIterator(typename multiset<Key>::Node *node = nullptr)
       : node_(node) {}
 
   reference operator*() const { return node_->key; }
@@ -461,7 +462,8 @@ class MultisetConstIterator {
   using difference_type = std::ptrdiff_t;
   using iterator_category = std::bidirectional_iterator_tag;
 
-  MultisetConstIterator(const typename multiset<Key>::Node *node = nullptr)
+  explicit MultisetConstIterator(
+      const typename multiset<Key>::Node *node = nullptr)
       : node_(node) {}
 
   reference operator*() const { return node_->key; }

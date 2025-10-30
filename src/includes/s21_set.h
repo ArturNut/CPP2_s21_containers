@@ -36,8 +36,8 @@ class set {
     Node *parent;
     Node *left;
     Node *right;
-    Node(Key key_, Color color_ = RED, Node *parent_ = nullptr,
-         Node *left_ = nullptr, Node *right_ = nullptr)
+    explicit Node(Key key_, Color color_ = RED, Node *parent_ = nullptr,
+                  Node *left_ = nullptr, Node *right_ = nullptr)
         : key(key_),
           color(color_),
           parent(parent_),
@@ -117,7 +117,7 @@ class set {
         other.tree.DeleteNode(iter.node_);
         iter = other.begin();
       } else {
-        iter++;
+        ++iter;
       }
     }
   }
@@ -130,7 +130,7 @@ class set {
 
   std::pair<iterator, bool> insert(const value_type &value) {
     if (!tree.SearchNode(value)) {
-      return tree.InsertNode(value);
+      return {iterator((tree.InsertNode(value)).first), true};
     }
     return {iterator(nullptr), false};
   }
@@ -210,7 +210,7 @@ class SetIterator {
   using difference_type = std::ptrdiff_t;
   using iterator_category = std::bidirectional_iterator_tag;
 
-  SetIterator(typename set<Key>::Node *node = nullptr) : node_(node) {}
+  explicit SetIterator(typename set<Key>::Node *node = nullptr) : node_(node) {}
 
   reference operator*() const { return node_->key; }
 
@@ -306,7 +306,7 @@ class SetConstIterator {
   using difference_type = std::ptrdiff_t;
   using iterator_category = std::bidirectional_iterator_tag;
 
-  SetConstIterator(const typename set<Key>::Node *node = nullptr)
+  explicit SetConstIterator(const typename set<Key>::Node *node = nullptr)
       : node_(node) {}
 
   reference operator*() const { return node_->key; }

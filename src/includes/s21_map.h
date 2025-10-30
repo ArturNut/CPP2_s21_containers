@@ -41,8 +41,8 @@ class map {
     Node *left_;
     Node *right_;
 
-    Node(value_type value, Color color = RED, Node *parent = nullptr,
-         Node *left = nullptr, Node *right = nullptr)
+    explicit Node(value_type value, Color color = RED, Node *parent = nullptr,
+                  Node *left = nullptr, Node *right = nullptr)
         : value_(value),
           color_(color),
           parent_(parent),
@@ -167,6 +167,8 @@ class map {
         root = fix;
         fix->parent_ = nullptr;
         fix->color_ = BLACK;
+        FixDeleting(tmp);
+        if (!move) delete del;
         return;
       }
       if (del->parent_->right_ == del) {
@@ -449,7 +451,7 @@ class map {
       return nullptr;
     }
     Node *new_node = root;
-    Node *prev_node = nullptr;
+    Node *prev_node = new_node;
     int left_or_right = 0;
     while (new_node) {
       prev_node = new_node;
@@ -484,8 +486,6 @@ class map {
     new_node->color_ = RED;
     size_++;
     FixInsertion(new_node);
-    prev_node = nullptr;
-    new_node = nullptr;
   }
 
   void merge(map &other) {
@@ -497,7 +497,7 @@ class map {
         FixMove(tmp, iter.node_);
         iter = other.begin();
       } else {
-        iter++;
+        ++iter;
       }
     }
   }
@@ -525,7 +525,7 @@ class map {
   }
 
   const_iterator c_begin() {
-    if (!root) return nullptr;
+    if (!root) return c_end();
     Node *node = root;
     while (node->left_) {
       node = node->left_;
@@ -552,15 +552,13 @@ class map {
     return iterator(node);
   }
 
-  /*
-      template <typename... Args>
-      std::vector<std::pair<iterator,bool>> insert_many(Args&&... args){
-        std::vector<std::pair<iterator, bool>> results;
-        results.reserve(sizeof...(args));
-        (results.emplace_back(this->insert(std::forward<Args>(args))), ...);
-        return results;
-      }
-  */
+  template <typename... Args>
+  std::vector<std::pair<iterator, bool>> insert_many(Args &&...args) {
+    std::vector<std::pair<iterator, bool>> results;
+    results.reserve(sizeof...(args));
+    (results.emplace_back(this->insert(std::forward<Args>(args))), ...);
+    return results;
+  }
 };
 
 template <typename Key, typename T>
@@ -622,7 +620,8 @@ class MapIterator {
   using difference_type = std::ptrdiff_t;
   using iterator_category = std::bidirectional_iterator_tag;
 
-  MapIterator(typename map<Key, T>::Node *node = nullptr) : node_(node) {}
+  explicit MapIterator(typename map<Key, T>::Node *node = nullptr)
+      : node_(node) {}
 
   reference operator*() const { return node_->value_; }
 
@@ -719,7 +718,7 @@ class MapConstIterator {
   using difference_type = std::ptrdiff_t;
   using iterator_category = std::bidirectional_iterator_tag;
 
-  MapConstIterator(const typename map<Key, T>::Node *node = nullptr)
+  explicit MapConstIterator(const typename map<Key, T>::Node *node = nullptr)
       : node_(node) {}
 
   const_reference operator*() const { return node_->value_; }
