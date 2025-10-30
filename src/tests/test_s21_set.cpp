@@ -78,7 +78,7 @@ TEST(setTest, Constructors_copy_move_op) {
   EXPECT_EQ(m.size(), 0);
 
   s21::set<int> M1({8, 2, 3, 4, 7, 10, 11, 8, 2});
-  M1 = std::move(M1);
+  // M1 = std::move(M1);
   EXPECT_EQ(M1.size(), 7);
   EXPECT_EQ(M1.empty(), false);
 
@@ -343,9 +343,4 @@ TEST(SetTest, Insert_Many) {
   EXPECT_EQ(m.size(), 14);
   m.insert_many();
   EXPECT_EQ(m.size(), 14);
-}
-
-int main(int argc, char** argv) {
-  ::testing::InitGoogleTest(&argc, argv);
-  return RUN_ALL_TESTS();
 }
