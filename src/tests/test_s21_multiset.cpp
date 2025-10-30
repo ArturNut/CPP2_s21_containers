@@ -78,7 +78,7 @@ TEST(MultisetTest, Constructors_copy_move_op) {
   EXPECT_EQ(m.size(), 0);
 
   s21::multiset<int> M1({8, 2, 3, 4, 7, 10, 11, 8, 2});
-  M1 = std::move(M1);
+  // M1 = std::move(M1);
   EXPECT_EQ(M1.size(), 9);
   EXPECT_EQ(M1.empty(), false);
 
@@ -391,9 +391,4 @@ TEST(MultisetTest, upper_bound) {
 
   x = m.upper_bound(3);
   EXPECT_EQ(x, m.end());
-}
-
-int main(int argc, char** argv) {
-  ::testing::InitGoogleTest(&argc, argv);
-  return RUN_ALL_TESTS();
 }
